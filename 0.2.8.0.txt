@@ -1,0 +1,6 @@
+La 0.2.8.0 de La Plaine à pris du temps ( genre 1 mois entier à travailler dessus), et c'est à raison :
+elle intègre les armures, et PLEINS de correctifs de bugs, et peut être des trucs que j'ai oublié.
+
+J'en suis fière surtout car c'est la dernière version de la 0.2.
+
+Comme correctif, elle intègre surtout le fait que la deepslate et la stone ne sont plus inversées ( bug fait par cette version, de base), mais surtout : on spawn autre part que dans une plaine, une première depuis le début du jeu.
