@@ -1,0 +1,5 @@
+La Plaine est un jeu Minecraft like fait en JS principalement, mais aussi en CSS et en HTML, ou encore un tout petit peu en python.
+La Plaine est un jeu fait par IA, mais seulement une partie du code, et les textures et sons sont fait par moi seul.
+La Plaine c'est un projet d'un gamin de 14 ans qui aime jouer à Minecraft, mais qui ne pouvais pas créer de mods pour.
+La Plaine existe uniquement pour avoir un jeu voxel sur un navigateur, avec beaucoup de mods et de mises à jours.
+Pour l'instant, le jeu est dans sa 0.2.8.0, et la 0.3 est seulement en phase de brainstorming.
