@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Plaine — Site Officiel</title>
+  <title>La Plaine — Site officiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141714;
-      --card: #1e241e;
-      --accent: #55a630;
-      --accent-hover: #6cc441;
-      --text: #f0f4ef;
-      --muted: #a3b19f;
-      --border: #2e382e;
+      --bg-main: #101714;
+      --bg-secondary: #18231D;
+      --bg-card: rgba(24, 35, 29, 0.85);
+      --bg-card-hover: rgba(31, 46, 38, 0.95);
+      --accent-primary: #267A49;
+      --accent-bright: #45A66A;
+      --text-main: #E4EDE6;
+      --text-secondary: #9BAFA0;
+      --border-subtle: rgba(155, 175, 160, 0.16);
+      --border-accent: rgba(69, 166, 106, 0.45);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -21,200 +30,762 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(38, 122, 73, 0.24), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(69, 166, 106, 0.08), transparent 45%),
+        linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-main) 38%, var(--bg-main) 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
     }
 
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* En-tête sans barre de navigation */
     header {
+      padding: 84px 0 56px;
       text-align: center;
-      padding: 4rem 1.5rem 3rem;
-      background: linear-gradient(180deg, #1f2d1f 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(85, 166, 48, 0.18);
-      color: #8ce965;
-      border: 1px solid var(--accent);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .subtitle {
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      color: var(--muted);
-      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--text-secondary);
+      font-size: 1.08rem;
     }
 
-    .buttons {
+    .hero-actions {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
+    /* Boutons */
     .btn {
-      text-decoration: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 600;
-      transition: transform 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0d130c;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: rgba(69, 166, 106, 0.35);
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background-color: var(--accent-bright);
+      color: #0B120E;
     }
 
     .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background-color: rgba(24, 35, 29, 0.9);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-accent);
+      background-color: var(--bg-card-hover);
     }
 
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-      display: grid;
-      gap: 2.5rem;
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
+    /* Sections */
     section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      color: #8ce965;
+    section:last-of-type {
+      border-bottom: none;
     }
 
-    ul {
-      padding-left: 1.25rem;
-      color: var(--muted);
+    .section-header {
+      margin-bottom: 28px;
     }
 
-    li + li {
-      margin-top: 0.4rem;
+    .section-header h2 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
     }
 
-    .shot {
-      background: #121512;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      aspect-ratio: 16 / 9;
+    /* Présentation */
+    .presentation-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .presentation-content p {
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .presentation-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .presentation-content h3 {
+      font-size: 1.25rem;
+      color: var(--accent-bright);
+      margin: 22px 0 8px;
+    }
+
+    .presentation-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .presentation-content ul {
+      margin: 8px 0 16px 20px;
+      color: var(--text-secondary);
+    }
+
+    .presentation-content li {
+      margin-bottom: 6px;
+    }
+
+    /* Versions */
+    .featured-version {
+      background: linear-gradient(135deg, rgba(38, 122, 73, 0.18), rgba(24, 35, 29, 0.92));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .version-meta {
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      overflow: hidden;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .version-title {
+      font-size: 1.45rem;
+      font-weight: 700;
     }
 
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .tag-latest {
+      background: rgba(69, 166, 106, 0.2);
+      color: var(--accent-bright);
+      border: 1px solid var(--border-accent);
+    }
+
+    .tag-test {
+      background: rgba(217, 167, 66, 0.14);
+      color: #E7C272;
+      border: 1px solid rgba(217, 167, 66, 0.35);
+    }
+
+    .version-file {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .version-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .versions-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .version-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .version-row:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(155, 175, 160, 0.3);
+    }
+
+    .version-row .version-title {
+      font-size: 1.08rem;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* États et erreurs */
+    .status-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .status-error {
+      border-color: rgba(224, 92, 92, 0.45);
+      color: #F2B6B6;
+      background: rgba(90, 25, 25, 0.25);
+    }
+
+    /* Pied de page */
     footer {
+      padding: 36px 0 48px;
       text-align: center;
-      padding: 2rem 1rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
     }
 
-    footer a {
-      color: #8ce965;
-      text-decoration: none;
+    /* Modale de description de version */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 8, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-bright);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-
   <header>
-    <span class="badge">Version 0.2.8.0 — En développement</span>
-    <h1>La Plaine</h1>
-    <p class="subtitle">
-      Un jeu bac à sable inspiré de Minecraft. Développé avec passion : graphismes et sons faits maison, assisté par l'IA pour une partie du code.
-    </p>
-    <div class="buttons">
-      <!-- Remplace les # par tes vrais liens -->
-      <a href="#" class="btn btn-primary" target="_blank">Télécharger sur GitHub (avec Launcher)</a>
-      <a href="#" class="btn btn-secondary" target="_blank">Page Itch.io</a>
+    <div class="container">
+      <h1>La Plaine</h1>
+      <p class="subtitle">
+        Découvre le projet, consulte l'historique des versions et télécharge directement les archives officielles depuis GitHub.
+      </p>
+      <div class="hero-actions">
+        <a href="#versions" class="btn btn-primary">Voir les versions</a>
+        <a href="#presentation" class="btn btn-secondary">Découvrir le jeu</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section>
-      <h2>Nouveautés de la 0.2.8.0</h2>
-      <ul>
-        <li>Ajout des armures dans le jeu.</li>
-        <li>Corrections de plusieurs bugs et améliorations générales.</li>
-        <li>Mises à jour plus fréquentes disponibles via le launcher GitHub.</li>
-        <li>Support des mods et des shaders téléchargeables sur GitHub et Itch.io.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Aperçu du jeu</h2>
-      <p style="color: var(--muted);">Captures d'écran du jeu et du launcher :</p>
-      <div class="gallery">
-        <!-- Pour afficher une image, remplace le texte par : <img src="screen1.png" alt="Capture du jeu"> -->
-        <div class="shot">Capture 1 (remplacer par ton image)</div>
-        <div class="shot">Capture 2 (remplacer par ton image)</div>
+    <section id="presentation">
+      <div class="container">
+        <div class="section-header">
+          <h2>Présentation</h2>
+          <p>Informations générales récupérées depuis <code>description.txt</code>.</p>
+        </div>
+        <div class="presentation-box">
+          <div id="presentation-content" class="presentation-content">
+            <div class="status-box">Chargement de la présentation...</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Signaler un bug</h2>
-      <p style="color: var(--muted);">
-        Le jeu est encore en cours de création et peut contenir des bugs. Si tu rencontres un problème, signale-le sur la page <strong>GitHub Issues</strong> ou en commentaire sur <strong>YouTube (@Tweni)</strong> pour qu'il soit corrigé rapidement.
-      </p>
+    <section id="versions">
+      <div class="container">
+        <div class="section-header">
+          <h2>Versions & Téléchargements</h2>
+          <p>Liste synchronisée en direct avec <code>versions.txt</code> et <code>versions-descriptions.txt</code>.</p>
+        </div>
+        <div id="versions-container">
+          <div class="status-box">Chargement des versions...</div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    Créé par <strong>Tweni</strong> • Suivre le devblog sur <a href="#" target="_blank">YouTube</a>
+    <div class="container">
+      <p>La Plaine — Données hébergées sur GitHub.</p>
+    </div>
   </footer>
 
+  <!-- Modale détaillée d'une version -->
+  <div id="version-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Notes de version</h3>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body presentation-content">
+        Chargement...
+      </div>
+      <div class="modal-footer">
+        <a id="modal-download" href="#" class="btn btn-primary btn-sm" download>Télécharger l'archive (.zip)</a>
+        <button id="modal-close-btn" type="button" class="btn btn-secondary btn-sm">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SOURCES = {
+      descriptions: "https://raw.githubusercontent.com/Dracolink2/La_Plaine-site/refs/heads/files/description.txt",
+      versionsDescriptionsIndex: "https://raw.githubusercontent.com/Dracolink2/La_Plaine-site/refs/heads/files/versions-descriptions.txt",
+      versions: "https://raw.githubusercontent.com/Dracolink2/La_Plaine/refs/heads/versions/versions.txt"
+    };
+
+    function withCacheBust(url) {
+      const separator = url.includes("?") ? "&" : "?";
+      return `${url}${separator}t=${Date.now()}`;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Formateur léger pour texte brut / titres (#) / listes (-)
+    function formatPlainTextToHtml(rawText) {
+      const lines = rawText.replace(/\r\n/g, "\n").split("\n");
+      let html = "";
+      let inList = false;
+      let paragraphBuffer = [];
+
+      const flushParagraph = () => {
+        if (paragraphBuffer.length > 0) {
+          html += `<p>${escapeHtml(paragraphBuffer.join(" ")).replace(/\n/g, "<br>")}</p>`;
+          paragraphBuffer = [];
+        }
+      };
+
+      const closeList = () => {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          flushParagraph();
+          closeList();
+          continue;
+        }
+
+        if (trimmed.startsWith("# ")) {
+          flushParagraph();
+          closeList();
+          html += `<h3>${escapeHtml(trimmed.slice(2).trim())}</h3>`;
+          continue;
+        }
+
+        if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          flushParagraph();
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${escapeHtml(trimmed.slice(2).trim())}</li>`;
+          continue;
+        }
+
+        closeList();
+        paragraphBuffer.push(trimmed);
+      }
+
+      flushParagraph();
+      closeList();
+
+      return html || "<p>Aucune information disponible.</p>";
+    }
+
+    // Extrait le numéro de version depuis une URL de type .../La_Plaine-0.2.8.0-test2.zip
+    function extractVersionFromUrl(url) {
+      const cleanUrl = url.split("?")[0];
+      const fileName = cleanUrl.split("/").pop() || cleanUrl;
+      const match = fileName.match(/La[_\s-]?Plaine[_\s-]?v?(.+?)\.zip$/i);
+      if (match && match[1]) {
+        return match[1];
+      }
+      return fileName.replace(/\.zip$/i, "");
+    }
+
+    function isTestVersion(versionLabel) {
+      return /(test|alpha|beta|rc|dev|preview)/i.test(versionLabel);
+    }
+
+    // Compare deux versions semver-like (ex. 0.2.8.0 vs 0.2.7.0)
+    function compareVersionsDesc(a, b) {
+      const partsA = a.version.split(/[^0-9]+/).filter(Boolean).map(Number);
+      const partsB = b.version.split(/[^0-9]+/).filter(Boolean).map(Number);
+      const maxLen = Math.max(partsA.length, partsB.length);
+
+      for (let i = 0; i < maxLen; i++) {
+        const numA = partsA[i] ?? 0;
+        const numB = partsB[i] ?? 0;
+        if (numA !== numB) {
+          return numB - numA;
+        }
+      }
+
+      // En cas d'égalité numérique (ex: 0.2.8.0 vs 0.2.8.0-test), la version non-test passe avant
+      const aIsTest = isTestVersion(a.version);
+      const bIsTest = isTestVersion(b.version);
+      if (aIsTest !== bIsTest) {
+        return aIsTest ? 1 : -1;
+      }
+
+      return b.version.localeCompare(a.version);
+    }
+
+    function parseDescriptionUrls(rawIndexText) {
+      const map = new Map();
+      const lines = rawIndexText
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith("#"));
+
+      for (const line of lines) {
+        // Cas 1 : ligne contenant directement une URL vers un fichier .txt (ex: .../0.2.8.0.txt)
+        if (/^https?:\/\//i.test(line)) {
+          const cleanUrl = line.split("?")[0];
+          const fileName = cleanUrl.split("/").pop() || "";
+          const versionKey = fileName.replace(/\.txt$/i, "").trim();
+          if (versionKey) {
+            map.set(versionKey, line);
+          }
+          continue;
+        }
+
+        // Cas 2 : format éventuel "0.2.8.0 | 0.2.8.0.txt" ou "0.2.8.0 | https://..."
+        if (line.includes("|")) {
+          const [verPart, targetPart] = line.split("|").map((s) => s.trim());
+          if (verPart && targetPart) {
+            const url = /^https?:\/\//i.test(targetPart)
+              ? targetPart
+              : `https://raw.githubusercontent.com/Dracolink2/La_Plaine-site/refs/heads/files/${targetPart}`;
+            map.set(verPart, url);
+          }
+        }
+      }
+
+      return map;
+    }
+
+    async function loadPresentation() {
+      const targetEl = document.getElementById("presentation-content");
+      try {
+        const res = await fetch(withCacheBust(SOURCES.descriptions));
+        if (!res.ok) {
+          throw new Error(`Code HTTP ${res.status}`);
+        }
+        const text = await res.text();
+        targetEl.innerHTML = formatPlainTextToHtml(text);
+      } catch (err) {
+        targetEl.innerHTML = `
+          <div class="status-box status-error">
+            Impossible de charger la présentation pour le moment (${escapeHtml(err.message)}).
+          </div>
+        `;
+      }
+    }
+
+    const modalEl = document.getElementById("version-modal");
+    const modalTitleEl = document.getElementById("modal-title");
+    const modalBodyEl = document.getElementById("modal-body");
+    const modalDownloadEl = document.getElementById("modal-download");
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalEl.classList.contains("open")) closeModal();
+    });
+
+    async function openVersionModal(versionItem) {
+      modalTitleEl.textContent = `La Plaine ${versionItem.version}`;
+      modalDownloadEl.href = versionItem.downloadUrl;
+      modalBodyEl.innerHTML = `<div class="status-box">Chargement des notes de version...</div>`;
+      modalEl.classList.add("open");
+
+      if (!versionItem.descriptionUrl) {
+        modalBodyEl.innerHTML = `
+          <div class="status-box">
+            Aucune description détaillée n'est encore référencée pour la version <strong>${escapeHtml(versionItem.version)}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const res = await fetch(withCacheBust(versionItem.descriptionUrl));
+        if (!res.ok) {
+          throw new Error(`Code HTTP ${res.status}`);
+        }
+        const text = await res.text();
+        modalBodyEl.innerHTML = formatPlainTextToHtml(text);
+      } catch (err) {
+        modalBodyEl.innerHTML = `
+          <div class="status-box status-error">
+            Impossible de récupérer la description (${escapeHtml(err.message)}).
+          </div>
+        `;
+      }
+    }
+
+    function renderVersions(versions) {
+      const container = document.getElementById("versions-container");
+
+      if (!versions.length) {
+        container.innerHTML = `<div class="status-box">Aucune version disponible dans <code>versions.txt</code>.</div>`;
+        return;
+      }
+
+      const [latest, ...others] = versions;
+      const latestIsTest = isTestVersion(latest.version);
+
+      let html = `
+        <div class="featured-version">
+          <div>
+            <div class="version-meta">
+              <span class="version-title">La Plaine ${escapeHtml(latest.version)}</span>
+              <span class="tag tag-latest">Dernière version</span>
+              ${latestIsTest ? `<span class="tag tag-test">Version de test</span>` : ""}
+            </div>
+            <div class="version-file">${escapeHtml(latest.fileName)}</div>
+          </div>
+          <div class="version-actions">
+            <button type="button" class="btn btn-secondary" data-open-version="${escapeHtml(latest.version)}">
+              Notes de version
+            </button>
+            <a href="${escapeHtml(latest.downloadUrl)}" class="btn btn-primary" download>
+              Télécharger (.zip)
+            </a>
+          </div>
+        </div>
+      `;
+
+      if (others.length > 0) {
+        html += `<div class="versions-list">`;
+        for (const item of others) {
+          const itemIsTest = isTestVersion(item.version);
+          html += `
+            <div class="version-row">
+              <div>
+                <div class="version-meta">
+                  <span class="version-title">La Plaine ${escapeHtml(item.version)}</span>
+                  ${itemIsTest ? `<span class="tag tag-test">Test</span>` : ""}
+                </div>
+                <div class="version-file">${escapeHtml(item.fileName)}</div>
+              </div>
+              <div class="version-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-version="${escapeHtml(item.version)}">
+                  Description
+                </button>
+                <a href="${escapeHtml(item.downloadUrl)}" class="btn btn-primary btn-sm" download>
+                  Télécharger
+                </a>
+              </div>
+            </div>
+          `;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      const byVersion = new Map(versions.map((v) => [v.version, v]));
+      container.querySelectorAll("[data-open-version]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-open-version");
+          const found = byVersion.get(key);
+          if (found) openVersionModal(found);
+        });
+      });
+    }
+
+    async function loadVersions() {
+      const container = document.getElementById("versions-container");
+      try {
+        const [versionsRes, descIndexRes] = await Promise.all([
+          fetch(withCacheBust(SOURCES.versions)),
+          fetch(withCacheBust(SOURCES.versionsDescriptionsIndex)).catch(() => null)
+        ]);
+
+        if (!versionsRes.ok) {
+          throw new Error(`Impossible de lire versions.txt (HTTP ${versionsRes.status})`);
+        }
+
+        const versionsText = await versionsRes.text();
+        const descMap = descIndexRes && descIndexRes.ok
+          ? parseDescriptionUrls(await descIndexRes.text())
+          : new Map();
+
+        const rawUrls = versionsText
+          .replace(/\r\n/g, "\n")
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l && !l.startsWith("#"));
+
+        const parsedVersions = rawUrls.map((url) => {
+          const version = extractVersionFromUrl(url);
+          const fileName = url.split("?")[0].split("/").pop() || `${version}.zip`;
+          return {
+            version,
+            fileName,
+            downloadUrl: url,
+            descriptionUrl: descMap.get(version) || null
+          };
+        });
+
+        parsedVersions.sort(compareVersionsDesc);
+        renderVersions(parsedVersions);
+      } catch (err) {
+        container.innerHTML = `
+          <div class="status-box status-error">
+            Erreur lors du chargement des versions : ${escapeHtml(err.message)}.
+          </div>
+        `;
+      }
+    }
+
+    loadPresentation();
+    loadVersions();
+  </script>
 </body>
 </html>
